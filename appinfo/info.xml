@@ -7,10 +7,13 @@
       xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
     <id>notify_push</id>
     <name>Client Push</name>
+    <name lang="ru">Push-уведомления для клиентов</name>
     <summary>Push update support for clients</summary>
+    <summary lang="ru">Сообщает клиентам Nextcloud об изменениях</summary>
     <description><![CDATA[Push update support for desktop app.
 
 Once the app is installed, the push binary needs to be setup. You can either use the setup wizard with `occ notify_push:setup` or see the [README](http://github.com/nextcloud/notify_push) for detailed setup instructions]]></description>
+    <description lang="ru">Отправляет уведомления об изменениях настольным клиентам. После установки требуется настроить службу через `occ notify_push:setup` или по [инструкции](https://github.com/nextcloud/notify_push).</description>
     <version>1.5.0-dev.0</version>
     <licence>agpl</licence>
     <author>Robin Appelman</author>
