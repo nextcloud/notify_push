@@ -34,7 +34,9 @@ pub enum Error {
     NextCloud(#[from] NextCloudError),
     #[cfg(feature = "systemd")]
     #[error("Failed to notify SystemD: {0}")]
-    SystemD(#[from] std::io::Error),
+    SystemD(std::io::Error),
+    #[error("Failed to listen to port: {0}")]
+    Listen(std::io::Error),
     #[error("Invalid request from client: {0}")]
     InvalidRequest(ClientRequestError),
 }

@@ -311,14 +311,16 @@ where
                 handle_.graceful_shutdown(Some(Duration::from_secs(5)));
             });
 
-            let config = RustlsConfig::from_pem_file(&tls.cert, &tls.key).await?;
+            let config = RustlsConfig::from_pem_file(&tls.cert, &tls.key)
+                .await
+                .map_err(Error::Listen)?;
             let server = axum_server::bind_rustls(addr, config)
                 .handle(handle)
                 .serve(router.into_make_service_with_connect_info::<SocketAddr>());
             Ok(Either::Left(Either::Left(server)))
         }
         (Bind::Tcp(addr), None) => {
-            let listener = TcpListener::bind(addr).await?;
+            let listener = TcpListener::bind(addr).await.map_err(Error::Listen)?;
             let server = async move {
                 axum::serve(
                     listener,
