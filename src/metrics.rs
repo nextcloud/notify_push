@@ -169,7 +169,7 @@ pub async fn serve_metrics(
     cancel: oneshot::Receiver<()>,
     tls: Option<&TlsConfig>,
 ) -> Result<impl Future<Output = std::io::Result<()>> + Send> {
-    let router = Router::<()>::new().route("/metricds", get(metrics_handler));
+    let router = Router::<()>::new().route("/metrics", get(metrics_handler));
 
     serve_at(router, bind, cancel, tls).await
 }
